@@ -23,3 +23,13 @@ h1 { font-size: 1.4rem; margin: 8px 0 12px; }
 .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage canvas { touch-action: none; }
 .stage svg { pointer-events: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.card img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: #fff; cursor: pointer; border-radius: 4px; }
+.card-title { font-weight: 600; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-actions button { padding: 4px 6px; font-size: 0.85rem; }
+.form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.form input[type=text], .form select, .form textarea { padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+.form textarea { min-width: 200px; }

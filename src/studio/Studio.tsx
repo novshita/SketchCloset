@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { CANVAS_H, CANVAS_W, Croquis } from './Croquis.tsx'
 import { floodFill } from './floodFill.ts'
+import { FABRICS, getDesign, newId, putDesign, type Design, type Fabric } from '../storage/db.ts'
+import { go } from '../router.ts'
 
 type Tool = 'pencil' | 'eraser' | 'fill'
 const MAX_HISTORY = 30
 
 export function Studio({ params }: { params: Record<string, string> }) {
-  void params
+  const [design, setDesign] = useState<Design>()
+  const [name, setName] = useState('')
+  const [fabric, setFabric] = useState<Fabric | ''>('')
+  const [notes, setNotes] = useState('')
+  const [saved, setSaved] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const undo = useRef<ImageData[]>([])
   const redo = useRef<ImageData[]>([])
@@ -23,6 +29,36 @@ export function Studio({ params }: { params: Record<string, string> }) {
     const el = canvasRef.current!
     if (el.width !== CANVAS_W) { el.width = CANVAS_W; el.height = CANVAS_H }
   }, [])
+
+  // Load an existing design when opened from the gallery
+  useEffect(() => {
+    if (!params.design) return
+    getDesign(params.design).then(async (d) => {
+      if (!d) return
+      setDesign(d); setName(d.name); setFabric(d.fabric ?? ''); setNotes(d.notes ?? '')
+      const bmp = await createImageBitmap(d.image)
+      ctx().clearRect(0, 0, CANVAS_W, CANVAS_H)
+      ctx().drawImage(bmp, 0, 0)
+    })
+  }, [params.design])
+
+  const save = async () => {
+    const image = await new Promise<Blob>((res) => canvasRef.current!.toBlob((b) => res(b!), 'image/png'))
+    const d: Design = {
+      id: design?.id ?? newId(),
+      name: name.trim() || 'Untitled',
+      image,
+      fabric: fabric || undefined,
+      notes: notes.trim() || undefined,
+      lessonId: design?.lessonId ?? params.lesson,
+      createdAt: design?.createdAt ?? Date.now(),
+    }
+    await putDesign(d)
+    setDesign(d)
+    setSaved(true)
+    setTimeout(() => setSaved(false), 1500)
+    if (!design) go('/studio', { ...params, design: d.id })
+  }
 
   const snapshot = () => {
     undo.current.push(ctx().getImageData(0, 0, CANVAS_W, CANVAS_H))
@@ -92,6 +128,15 @@ export function Studio({ params }: { params: Record<string, string> }) {
       <div className="stage">
         <Croquis visible={showCroquis} />
         <canvas ref={canvasRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
+      </div>
+      <div className="form">
+        <input type="text" placeholder="Design name" value={name} onChange={(e) => setName(e.target.value)} />
+        <select value={fabric} onChange={(e) => setFabric(e.target.value as Fabric | '')}>
+          <option value="">Fabric (optional)</option>
+          {FABRICS.map((f) => <option key={f} value={f}>{f}</option>)}
+        </select>
+        <textarea placeholder="Notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <button className="primary" onClick={save}>{saved ? 'Saved!' : design ? 'Save changes' : 'Save design'}</button>
       </div>
     </div>
   )
