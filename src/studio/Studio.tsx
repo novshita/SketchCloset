@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CANVAS_H, CANVAS_W, Croquis } from './Croquis.tsx'
 import { floodFill } from './floodFill.ts'
-import { FABRICS, getDesign, newId, putDesign, type Design, type Fabric } from '../storage/db.ts'
+import { FABRICS, completeLesson, getDesign, newId, putDesign, type Design, type Fabric } from '../storage/db.ts'
 import { go } from '../router.ts'
 
 type Tool = 'pencil' | 'eraser' | 'fill'
@@ -54,6 +54,7 @@ export function Studio({ params }: { params: Record<string, string> }) {
       createdAt: design?.createdAt ?? Date.now(),
     }
     await putDesign(d)
+    if (d.lessonId) await completeLesson(d.lessonId)
     setDesign(d)
     setSaved(true)
     setTimeout(() => setSaved(false), 1500)

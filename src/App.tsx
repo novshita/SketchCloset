@@ -1,6 +1,8 @@
 import { useRoute } from './router.ts'
 import { Studio } from './studio/Studio.tsx'
 import { Gallery } from './gallery/Gallery.tsx'
+import { Lessons } from './lessons/Lessons.tsx'
+import { Home } from './Home.tsx'
 
 const links = [
   ['/', 'Home'],
@@ -22,7 +24,8 @@ export default function App() {
       <main>
         {route.path === '/studio' ? <Studio params={route.params} key={route.params.design ?? 'new'} />
           : route.path === '/gallery' ? <Gallery />
-          : <p className="muted">Coming soon.</p>}
+          : route.path === '/lessons' ? <Lessons />
+          : <Home />}
       </main>
     </>
   )

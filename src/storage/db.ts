@@ -44,3 +44,8 @@ export const deleteCollection = async (id: string) => (await db).delete('collect
 export const getProgress = async (): Promise<Progress> =>
   (await (await db).get('progress', 'me')) ?? { completedLessonIds: [] }
 export const putProgress = async (p: Progress) => (await db).put('progress', p, 'me')
+
+export const completeLesson = async (lessonId: string) => {
+  const p = await getProgress()
+  if (!p.completedLessonIds.includes(lessonId)) await putProgress({ completedLessonIds: [...p.completedLessonIds, lessonId] })
+}
