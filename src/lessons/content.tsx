@@ -44,7 +44,7 @@ export const lessons: Lesson[] = [
       <Palette label="Fresh" colours={['#f4f1ea', '#7fb3a6', '#f2c14e']} />
       <Palette label="Bold" colours={['#1b1f3b', '#e63946', '#f1faee']} />
     </>,
-    exercise: 'Open one of your saved designs, duplicate it twice in the Gallery, and fill each copy with a different palette.',
+    exercise: 'Open one of your saved designs, press "New colourway" twice, and fill each colourway with a different palette.',
   },
   {
     id: 'fabric', week: 4, title: 'Fabric and collections',
@@ -56,6 +56,6 @@ export const lessons: Lesson[] = [
       <li><b>Georgette</b>: light, sheer, floaty</li>
       <li><b>Denim</b>: heavy, structured</li>
     </ul>,
-    exercise: 'Choose a theme and design five outfits around it. Give each a fabric, then add all five to one collection in the Gallery.',
+    exercise: 'Choose a theme and design five outfits around it. Give each a fabric, then add all five to one collection board with a palette and a season.',
   },
 ]

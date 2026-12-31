@@ -1,18 +1,23 @@
-import { useRoute } from './router.ts'
+import { useEffect } from 'react'
+import { go, useRoute } from './router.ts'
 import { Studio } from './studio/Studio.tsx'
-import { Gallery } from './gallery/Gallery.tsx'
+import { Collections } from './collections/Collections.tsx'
+import { Board } from './collections/Board.tsx'
 import { Lessons } from './lessons/Lessons.tsx'
-import { Home } from './Home.tsx'
 
 const links = [
-  ['/', 'Home'],
+  ['/', 'Studio'],
+  ['/collections', 'Collections'],
   ['/lessons', 'Lessons'],
-  ['/studio', 'Studio'],
-  ['/gallery', 'Gallery'],
 ] as const
 
 export default function App() {
   const route = useRoute()
+  // Old v1 links keep working
+  useEffect(() => {
+    if (route.path === '/studio') go('/', route.params)
+    if (route.path === '/gallery') go('/collections')
+  }, [route])
   return (
     <>
       <nav className="nav">
@@ -22,10 +27,9 @@ export default function App() {
         ))}
       </nav>
       <main>
-        {route.path === '/studio' ? <Studio params={route.params} />
-          : route.path === '/gallery' ? <Gallery />
+        {route.path === '/collections' ? (route.params.id ? <Board id={route.params.id} /> : <Collections />)
           : route.path === '/lessons' ? <Lessons />
-          : <Home />}
+          : <Studio params={route.params} />}
       </main>
     </>
   )
