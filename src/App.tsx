@@ -27,7 +27,7 @@ export default function App() {
         ))}
       </nav>
       <main>
-        {route.path === '/collections' ? (route.params.id ? <Board id={route.params.id} /> : <Collections />)
+        {route.path === '/collections' ? (route.params.id ? <Board id={route.params.id} view={route.params.view} /> : <Collections />)
           : route.path === '/lessons' ? <Lessons />
           : <Studio params={route.params} />}
       </main>

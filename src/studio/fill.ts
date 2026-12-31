@@ -26,7 +26,7 @@ export function regionMask(data: Uint8ClampedArray, width: number, height: numbe
 }
 
 // Replace the masked region on the target layer with a flat colour or a fabric texture.
-export function paintRegion(target: CanvasRenderingContext2D, mask: Uint8Array, width: number, height: number, colour: string, fabric?: Fabric) {
+export function paintRegion(target: CanvasRenderingContext2D, mask: Uint8Array, width: number, height: number, colour: string, fabric?: Fabric, tile?: CanvasImageSource) {
   const maskCanvas = document.createElement('canvas')
   maskCanvas.width = width; maskCanvas.height = height
   const m = maskCanvas.getContext('2d')!
@@ -37,7 +37,7 @@ export function paintRegion(target: CanvasRenderingContext2D, mask: Uint8Array, 
   const paint = document.createElement('canvas')
   paint.width = width; paint.height = height
   const p = paint.getContext('2d')!
-  p.fillStyle = fabric ? p.createPattern(textureTile(fabric, colour), 'repeat')! : colour
+  p.fillStyle = tile ? p.createPattern(tile, 'repeat')! : fabric ? p.createPattern(textureTile(fabric, colour), 'repeat')! : colour
   p.fillRect(0, 0, width, height)
   p.globalCompositeOperation = 'destination-in'
   p.drawImage(maskCanvas, 0, 0)

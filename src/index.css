@@ -38,7 +38,6 @@ h1 { font-size: 1.4rem; margin: 8px 0 12px; }
 .swatches-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: 100%; }
 .swatch { position: relative; display: inline-block; width: 24px; height: 24px; border-radius: 4px; border: 1px solid #ccc; cursor: pointer; }
 .swatch.current { outline: 2px solid #c2410c; }
-.swatch button { position: absolute; top: -8px; right: -8px; padding: 0 4px; font-size: 0.7rem; line-height: 1.2; border-radius: 999px; }
 .thumb { margin: 0; width: 64px; cursor: pointer; text-align: center; font-size: 0.75rem; }
 .thumb img { width: 64px; aspect-ratio: 2 / 3; object-fit: contain; border: 1px solid #ddd; border-radius: 4px; }
 .thumb.current img { border-color: #c2410c; }
@@ -92,4 +91,44 @@ h1 button, h2 button { font-size: 0.85rem; font-weight: 400; vertical-align: mid
   .board section, .card { border: none; break-inside: avoid; }
   .board-head input { border: none; padding: 0; }
   .grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* colour tools */
+.popover { position: relative; z-index: 5; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 8px; margin-top: 6px; width: 100%; max-width: 420px; }
+.popover-head { display: flex; justify-content: space-between; align-items: center; }
+.popover h4 { margin: 4px 0 0; font-size: 0.9rem; }
+.wheel-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.wheel-controls { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+.wheel-controls label { display: flex; flex-direction: column; font-size: 0.85rem; }
+.seasons { display: flex; flex-wrap: wrap; gap: 6px; }
+.seasons button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.swatch.mini { width: 14px; height: 14px; border-radius: 3px; }
+.swatch .role { position: absolute; bottom: -6px; right: -6px; padding: 0 4px; font-size: 0.65rem; line-height: 1.3; border-radius: 999px; background: #222; color: #fff; border-color: #222; }
+.swatch .remove { position: absolute; top: -8px; right: -8px; padding: 0 4px; font-size: 0.7rem; line-height: 1.2; border-radius: 999px; }
+.palette { display: flex; flex-direction: column; gap: 4px; }
+.palette .swatch { margin: 4px 6px 6px 0; }
+.missing { opacity: 0.45; }
+
+/* rich lessons */
+.objectives ul { margin: 4px 0 8px; padding-left: 20px; }
+.lesson-section h3, .activity h3 { font-size: 1rem; margin: 12px 0 4px; }
+.activity { background: #fff4ee; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.meanings td { padding: 2px 8px 2px 0; }
+.quiz-q { margin-bottom: 8px; }
+.quiz button.right { background: #dcfce7; border-color: #166534; }
+.quiz button.wrong { background: #fee2e2; border-color: #991b1b; }
+.check { display: block; margin: 4px 0; }
+.tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tpl { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; font-size: 0.7rem; }
+.tpl svg { background: #fafafa; border-radius: 4px; }
+
+/* lineup */
+.lineup { display: flex; flex-direction: column; gap: 10px; }
+.lineup-row { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0; }
+.lineup-row figure { margin: 0; flex: 0 0 180px; text-align: center; font-size: 0.85rem; }
+.lineup-row img { width: 180px; aspect-ratio: 2 / 3; object-fit: contain; background: #fff; border: 1px solid #eee; }
+.upload.small { padding: 4px 8px; font-size: 0.85rem; }
+@media print {
+  .lineup-row { overflow: visible; flex-wrap: wrap; }
+  .lineup-row img { border: none; }
 }

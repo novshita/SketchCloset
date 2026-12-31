@@ -1,8 +1,9 @@
 import { openDB, type DBSchema } from 'idb'
+import type { Role } from '../colour/harmony.ts'
 
 export const FABRICS = ['cotton', 'linen', 'silk', 'georgette', 'denim'] as const
 export type Fabric = (typeof FABRICS)[number]
-export const POSES = ['front', 'threeQuarter', 'back'] as const
+export const POSES = ['front', 'threeQuarter', 'back', 'flats'] as const
 export type PoseId = (typeof POSES)[number]
 
 export type Layer = { id: string; name: string; visible: boolean; opacity: number; image: Blob }
@@ -13,6 +14,7 @@ export type Design = {
   layers: Layer[] // bottom to top
   thumbnail: Blob
   palette: string[]
+  paletteRoles?: Record<string, Role>
   fabric?: Fabric
   notes?: string
   colourwayOf?: string // id of the parent design
@@ -26,11 +28,13 @@ export type Collection = {
   theme?: string
   season?: string
   palette: string[]
+  paletteRoles?: Record<string, Role>
   moodImages: { id: string; image: Blob }[]
   fabrics: { fabric: Fabric; colour: string }[]
+  prints?: { id: string; name: string; image: Blob }[] // repeating tiles for fills
   designIds: string[] // parent designs only; colourways follow their parent
 }
-export type Progress = { completedLessonIds: string[] }
+export type Progress = { completedLessonIds: string[]; checklists?: Record<string, string[]> }
 
 // v1 shapes, kept only for migration
 type DesignV1 = { id: string; name: string; image: Blob; fabric?: Fabric; notes?: string; lessonId?: string; createdAt: number }
@@ -111,7 +115,13 @@ export const deleteCollection = async (id: string) => (await db()).delete('colle
 export const getProgress = async (): Promise<Progress> =>
   (await (await db()).get('progress', 'me')) ?? { completedLessonIds: [] }
 export const putProgress = async (p: Progress) => (await db()).put('progress', p, 'me')
+export const toggleChecklist = async (lessonId: string, item: string) => {
+  const p = await getProgress()
+  const done = p.checklists?.[lessonId] ?? []
+  const next = done.includes(item) ? done.filter((x) => x !== item) : [...done, item]
+  await putProgress({ ...p, checklists: { ...p.checklists, [lessonId]: next } })
+}
 export const completeLesson = async (lessonId: string) => {
   const p = await getProgress()
-  if (!p.completedLessonIds.includes(lessonId)) await putProgress({ completedLessonIds: [...p.completedLessonIds, lessonId] })
+  if (!p.completedLessonIds.includes(lessonId)) await putProgress({ ...p, completedLessonIds: [...p.completedLessonIds, lessonId] })
 }
