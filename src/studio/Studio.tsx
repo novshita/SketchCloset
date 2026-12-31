@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CANVAS_H, CANVAS_W, Croquis } from './Croquis.tsx'
+import { CANVAS_H, CANVAS_W, CROQUIS_SVG, Croquis } from './Croquis.tsx'
 import { floodFill } from './floodFill.ts'
 import { FABRICS, completeLesson, getDesign, newId, putDesign, type Design, type Fabric } from '../storage/db.ts'
 import { go } from '../router.ts'
@@ -75,6 +75,25 @@ export function Studio({ params }: { params: Record<string, string> }) {
     bump((n) => n + 1)
   }
 
+  // PNG with white background, body outline (if shown) and the drawing on top
+  const exportPng = async () => {
+    const out = document.createElement('canvas')
+    out.width = CANVAS_W; out.height = CANVAS_H
+    const c = out.getContext('2d')!
+    c.fillStyle = '#fff'; c.fillRect(0, 0, CANVAS_W, CANVAS_H)
+    if (showCroquis) {
+      const img = new Image()
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CROQUIS_SVG.replace('<svg ', `<svg width="${CANVAS_W}" height="${CANVAS_H}" `))
+      await img.decode()
+      c.drawImage(img, 0, 0)
+    }
+    c.drawImage(canvasRef.current!, 0, 0)
+    const a = document.createElement('a')
+    a.href = out.toDataURL('image/png')
+    a.download = `${name.trim() || 'design'}.png`
+    a.click()
+  }
+
   const point = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
     return { x: ((e.clientX - r.left) * CANVAS_W) / r.width, y: ((e.clientY - r.top) * CANVAS_H) / r.height }
@@ -138,6 +157,7 @@ export function Studio({ params }: { params: Record<string, string> }) {
         </select>
         <textarea placeholder="Notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
         <button className="primary" onClick={save}>{saved ? 'Saved!' : design ? 'Save changes' : 'Save design'}</button>
+        <button onClick={exportPng}>Export PNG</button>
       </div>
     </div>
   )
