@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; background: #faf8f5; }
+a { color: inherit; }
+button, select, input, textarea { font: inherit; }
+button { cursor: pointer; border: 1px solid #ccc; background: #fff; border-radius: 6px; padding: 6px 10px; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.active { background: #222; color: #fff; border-color: #222; }
+button.primary { background: #c2410c; color: #fff; border-color: #c2410c; }
+
+.nav { display: flex; gap: 4px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #e5e5e5; align-items: center; }
+.nav .brand { font-weight: 700; margin-right: auto; text-decoration: none; }
+.nav a { text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+.nav a.current { background: #f1e9e2; }
+
+main { padding: 12px; max-width: 960px; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 8px 0 12px; }
+.muted { color: #666; }
+
+.studio { display: flex; flex-direction: column; gap: 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.toolbar label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.9rem; }
+.stage { position: relative; width: 100%; max-width: 480px; aspect-ratio: 2 / 3; margin: 0 auto; background: #fff; border: 1px solid #ddd; }
+.stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { touch-action: none; }
+.stage svg { pointer-events: none; }
