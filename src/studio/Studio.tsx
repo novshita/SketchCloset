@@ -30,9 +30,14 @@ export function Studio({ params }: { params: Record<string, string> }) {
     if (el.width !== CANVAS_W) { el.width = CANVAS_W; el.height = CANVAS_H }
   }, [])
 
-  // Load an existing design when opened from the gallery
+  // Load an existing design when opened from the gallery, or start blank when there is none
   useEffect(() => {
-    if (!params.design) return
+    if (!params.design) {
+      setDesign(undefined); setName(''); setFabric(''); setNotes('')
+      ctx().clearRect(0, 0, CANVAS_W, CANVAS_H)
+      undo.current = []; redo.current = []; bump((n) => n + 1)
+      return
+    }
     getDesign(params.design).then(async (d) => {
       if (!d) return
       setDesign(d); setName(d.name); setFabric(d.fabric ?? ''); setNotes(d.notes ?? '')

@@ -22,7 +22,7 @@ export default function App() {
         ))}
       </nav>
       <main>
-        {route.path === '/studio' ? <Studio params={route.params} key={route.params.design ?? 'new'} />
+        {route.path === '/studio' ? <Studio params={route.params} />
           : route.path === '/gallery' ? <Gallery />
           : route.path === '/lessons' ? <Lessons />
           : <Home />}

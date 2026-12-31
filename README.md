@@ -14,24 +14,26 @@ A web app for absolute beginners to learn fashion design by doing one small exer
 - IndexedDB for saving designs in the browser (no login, no server)
 
 ## Getting started
-These commands work once the project has been built from `spec.md`.
-
 ```bash
 npm install
-npm run dev
+npm run dev      # start the app at http://localhost:5173
+npm test         # unit tests
+npm run build    # production build in dist/
 ```
 
-## Project structure (planned)
+## Project structure
 ```
 src/
-  lessons/     lesson content
-  studio/      canvas and drawing tools
+  lessons/     lesson content, Lessons screen, progress hook
+  studio/      canvas, body outline (croquis), drawing tools, flood fill
   gallery/     saved designs and collections
-  storage/     IndexedDB helpers
+  storage/     IndexedDB helpers (designs, collections, progress)
+  Home.tsx     current lesson, progress and recent designs
+  router.ts    hash-based routing
 ```
 
+## Status
+v1 of the spec is complete: studio, saving and gallery, lessons with progress, collections and PNG export.
+
 ## Roadmap
-1. Sketch studio
-2. Lessons and exercises
-3. Gallery and collections
-4. Later: fabric swatches, photo upload of paper sketches, 3D preview
+Later: fabric swatches, photo upload of paper sketches, 3D preview
