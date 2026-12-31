@@ -3,7 +3,7 @@ import type { Role } from '../colour/harmony.ts'
 
 export const FABRICS = ['cotton', 'linen', 'silk', 'georgette', 'denim'] as const
 export type Fabric = (typeof FABRICS)[number]
-export const POSES = ['front', 'threeQuarter', 'back', 'flats'] as const
+export const POSES = ['front', 'pose', 'walk', 'threeQuarter', 'back', 'flats'] as const
 export type PoseId = (typeof POSES)[number]
 
 export type Layer = { id: string; name: string; visible: boolean; opacity: number; image: Blob }

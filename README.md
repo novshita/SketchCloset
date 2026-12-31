@@ -3,7 +3,7 @@
 Design clothes the way fashion designers do: sketch over a body outline, build the look with garment templates and layers, try fabrics and colourways, then pull designs together into a collection board with a palette, mood images and a printable line sheet. Short lessons help absolute beginners get started. No drawing skill needed.
 
 ## What you can do
-- Sketch over a front, three-quarter or back body outline (croquis), or on a flats sheet with no body, using pencil, pen, marker, charcoal, eraser, line, rectangle and ellipse tools, with stylus pressure and a symmetry toggle
+- Sketch over nine-head fashion croquis (front, hip-shot pose, walking, three-quarter, back) with construction guides, or on a flats sheet with no body, using pencil, pen, marker, charcoal, eraser, line, rectangle and ellipse tools, with stylus pressure and a symmetry toggle
 - Stamp garments and details from a picture library: flats, bodices, skirts, trousers, sleeves, necklines, collars, pockets, buttons, bows, straps, belts, hems and seams
 - Work in layers you can hide, reorder, rename and fade, and import a photo of a paper sketch as a reference layer
 - Fill areas with a flat colour, a cotton, linen, silk, georgette or denim texture, or a print uploaded to the collection
@@ -28,7 +28,7 @@ npm run build    # production build in dist/
 ## Project structure
 ```
 src/
-  studio/        Studio screen, poses, templates library, brushes, fabric textures, region fill, layers panel
+  studio/        Studio screen, fashion-figure poses, landmark remap, templates library, brushes, fabric textures, region fill, layers panel
   colour/        colour harmonies, colour wheel popover, palette editor with roles
   collections/   Collections page, the collection board and the lineup sheet (printed via the print dialog)
   lessons/       lesson content, Lessons screen, progress hook

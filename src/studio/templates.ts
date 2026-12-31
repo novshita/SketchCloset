@@ -1,4 +1,7 @@
-// Garment outlines in canvas coordinates, drawn for the front pose. Stamped as strokes.
+// Garment outlines in canvas coordinates, drawn for the original front pose and remapped onto the
+// fashion figure at the bottom of this file. Stamped as strokes.
+import { remap } from './remap.ts'
+
 export type Template = { name: string; d: string }
 export type TemplateGroup = { group: string; items: Template[] }
 
@@ -7,7 +10,7 @@ const both = (d: string) => `${d} ${mirror(d)}`
 
 const aLine = 'M248,362 L352,362 C390,480 400,600 412,720 C340,736 260,736 188,720 C200,600 210,480 248,362 Z'
 
-export const TEMPLATES: TemplateGroup[] = [
+const DRAWN: TemplateGroup[] = [
   { group: 'Flats', items: [
     { name: 'T-shirt', d: 'M232,196 C250,226 350,226 368,196 L402,214 L428,270 L388,290 L380,270 L380,450 L220,450 L220,270 L212,290 L172,270 L198,214 Z M232,196 C250,210 350,210 368,196 M380,270 L388,290 M220,270 L212,290' },
     { name: 'Shirt', d: 'M240,196 L300,214 L360,196 L404,212 L440,330 L404,344 L390,290 L384,450 L216,450 L210,290 L196,344 L160,330 L196,212 Z M300,214 L300,450 M240,196 C260,176 340,176 360,196 M240,196 L276,226 L300,214 L324,226 L360,196 ' + [250, 290, 330, 370, 410].map((y) => `M300,${y} m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0`).join(' ') },
@@ -84,3 +87,5 @@ export const TEMPLATES: TemplateGroup[] = [
     { name: 'Yoke', d: 'M212,204 C240,240 360,240 388,204' },
   ] },
 ]
+
+export const TEMPLATES: TemplateGroup[] = DRAWN.map((g) => ({ ...g, items: g.items.map((t) => ({ ...t, d: remap(t.d) })) }))
